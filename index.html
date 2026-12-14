@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" data-keep="">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-keep="">
+<title data-keep="">Amigo invisible en familia</title>
+<meta name="claude:search" content="Página para el sorteo del amigo invisible (Secret Santa) de una familia. Cada persona escribe su nombre y su clave de dos cifras y descubre a quién le toca regalar. Al final hay un panel de administración protegido con contraseña para introducir participantes y claves, sortear y comprobar que el reparto no tiene errores. Aspecto navideño, rojo y verde." data-keep="">
+<style data-keep="">
+:root{--bg:#fbf6ef;--card:#ffffff;--ink:#2b2622;--mute:#7a6f66;--acc:#c8372d;--acc-ink:#ffffff;--grn:#1f6f50;--line:#e6dccf;--ok:#1f7a4d;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1715;--card:#26201d;--ink:#f3ebe3;--mute:#a79b90;--acc:#e5584d;--acc-ink:#1b1715;--grn:#5fc298;--line:#3a312c;--ok:#5fc298;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1715;--card:#26201d;--ink:#f3ebe3;--mute:#a79b90;--acc:#e5584d;--acc-ink:#1b1715;--grn:#5fc298;--line:#3a312c;--ok:#5fc298;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:2rem;margin:.2em 0 .1em;text-align:center;line-height:1.15}
+h2{font-size:1.2rem;margin:0 0 .6em}
+.sub{text-align:center;color:var(--mute);margin:0 0 22px}
+.emoji{text-align:center;font-size:2.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:170px;resize:vertical}
+button{font:inherit;font-weight:bold;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:var(--acc);color:var(--acc-ink);margin-top:12px;width:100%}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.grn{background:var(--grn);color:var(--bg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.res{margin-top:16px;text-align:center;padding:16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
+.res .big{font-size:2rem;font-weight:bold;color:var(--acc);margin-top:4px;word-break:break-word}
+.res.bad{color:var(--bad)}
+.foot{text-align:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.foot button{width:auto;background:transparent;color:var(--mute);font-weight:normal;font-size:.9rem;margin:0}
+ul.chk{list-style:none;padding:0;margin:10px 0}
+ul.chk li{padding:6px 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.small{font-size:.88rem;color:var(--mute);margin-top:8px}
+.msg{margin-top:10px;font-size:.95rem}
+</style></head><body><div id="app"></div><script type="application/json" id="data">{"u":[{"n":"teo","c":"4fJSB0ma3wFtwWvWM6cS32hJLN89IiLqUuOfhSro1jl/N+vjMZjVU/tdvi4MPuARU4rR0VBbMA5MV9XZFPvypwocDA=="},{"n":"sara","c":"PcxvEbsxpIcefrR7Y3T4xnel9ccjJTW81eFGfmJRO+EStDL3xkwSiC/xmVQ+6QVcy9zqZumYJXDw9r/CbOOHd9xvg4s="},{"n":"david","c":"Hm5MfPwTPx2eMSQdeZDEbXDKN6QiYr5zBvpLNMEfK6V3OhVzw6YfY24deUlaUZgIZ7cgX/0hG1yrHS8ABGtLPjQaMA=="},{"n":"joa","c":"joCd/qwhwJxdcLHX8K+DHp+ElY5zmVJsJjfLfuQx4oklG6vB+LLt1rqsx9jdlelVXhxth/RMpJoRiWgID0SnxLy3"},{"n":"sebas","c":"rwGJC9cEpy3oOqsBnlVTWvHAzK0KDgw9XskwAxUYwahEhpvXY7lGox/nsxNGuqV8YGUQ8083Ifsc/P1dyCi09NOtjBU="},{"n":"hugo","c":"vWxA/sEGf+jZeu4v5b/LVJ/HaVoBbJ0scsxXZjERs3Ej/YD/wja3zJS/cautIDc7sVXcYm+psg52XXXPUxQ0JOli"},{"n":"bruno","c":"w0zNM17jE1YgHs0rckFcz/vj0Ig/RvVYdACgsw3o0ZjIARtA7tl8C6EjSb4SHCd4AvPVkX2MbbAae6bAwwx+epEqtEL3"}],"m":"CgSYgiXYBYKnSHo6RCnoqrLV7ZMDNjkY67vqVvV9JHp+JKmQs5o5ciim9QYnNktP3H1sGyPGudcHPLfGXGzB+65vjfDspToHvHHEvBnW6w9ugOiL3IM2H0h5q6RZwTmymwymbXGp3zoGIIqp8ajRCppZ089JS2VMb5OdgmLQEwEen+foy4a4v/jH5bWz+VjzgrgFFSM7WjvwekjWMcSpbFWm+wM9mIDxBRYCBa00xRhcy3va//4Luqpvim+X6e83qib7ttk6vN9+PRTFmnbe8W5zCdt7orz/wo0QVImvgd1Q02XSdpcq+uYfkw/QSwbOuze7Lb+D3KtGSk7HFhDRTM26PMywHKmRW/3HSzfmWsHal8n3CM8z69tlQXT19FYsZYuTqLZLeJfYsw=="}</script><script id="main">
+(function(){
+var HASH="bf6e733bfe90cf07ff7c5867203f27cac4f1227adfc0939c8000ea90ea52c434";
+var app=document.getElementById("app");
+var te=new TextEncoder(),td=new TextDecoder();
+var b64=function(u){var s="";for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)};
+var unb64=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+var norm=function(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase().replace(/\s+/g," ")};
+async function keyFrom(secret,salt){
+  var km=await crypto.subtle.importKey("raw",te.encode(secret),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function seal(secret,obj){
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var k=await keyFrom(secret,salt);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,te.encode(JSON.stringify(obj))));
+  var out=new Uint8Array(28+ct.length);out.set(salt,0);out.set(iv,16);out.set(ct,28);
+  return b64(out);
+}
+async function unseal(secret,s){
+  var u=unb64(s),k=await keyFrom(secret,u.slice(0,16));
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(16,28)},k,u.slice(28));
+  return JSON.parse(td.decode(pt));
+}
+async function sha(s){
+  var b=await crypto.subtle.digest("SHA-256",te.encode(s));
+  return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("");
+}
+var U=[],M=null,SA=false;
+try{var raw=JSON.parse(document.getElementById("data").textContent);U=raw.u||[];M=raw.m||null;SA=!!raw.s}catch(e){}
+var state={p:[],k:{},a:{}};
+var draft=null,unlocked=false,showAssign=false,txt="",note="",noteBad=false,wrongPw=false,adminPw="";
+
+function h(tag,attrs){
+  var e=document.createElement(tag);
+  if(attrs)for(var k in attrs){if(k==="class")e.className=attrs[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k])}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==="string"?document.createTextNode(c):c)}
+  return e;
+}
+
+var pub=h("main",null);
+var inp=h("input",{type:"text",id:"nm",placeholder:"Tu nombre",autocomplete:"off"});
+var pinp=h("input",{type:"password",id:"pn",placeholder:"Dos cifras",inputmode:"numeric",maxlength:"2",autocomplete:"off"});
+var res=h("div",{"aria-live":"polite"});
+var fails=0,lockUntil=0;
+function bad(t){res.className="res bad";res.textContent=t}
+async function reveal(){
+  res.className="";res.textContent="";
+  var now=Date.now();
+  if(now<lockUntil){bad("Demasiados intentos. Espera "+Math.ceil((lockUntil-now)/1000)+" segundos.");return}
+  if(!U.length){res.className="res";res.textContent="Todavía no se ha hecho el sorteo. ¡Vuelve pronto!";return}
+  var n=norm(inp.value),pin=pinp.value.trim();
+  var e=U.filter(function(x){return x.n===n})[0],d=null;
+  if(e&&/^\d{2}$/.test(pin)){try{d=await unseal(n+":"+pin,e.c)}catch(x){}}
+  if(!d){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}bad("Nombre o clave incorrectos.");return}
+  fails=0;res.className="res";
+  res.appendChild(h("div",null,"Hola, "+d.g+". Tu amigo invisible es:"));
+  res.appendChild(h("div",{class:"big"},d.r));
+  res.appendChild(h("div",{class:"small"},"¡Shhh! Es un secreto 🤫"));
+}
+[inp,pinp].forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")reveal()})});
+pub.appendChild(h("div",{class:"emoji"},"🎁"));
+pub.appendChild(h("h1",null,"Amigo invisible"));
+pub.appendChild(h("p",{class:"sub"},"Sorteo de la familia"));
+pub.appendChild(h("div",{class:"card"},
+  h("label",{for:"nm"},"Tu nombre"),inp,
+  h("label",{for:"pn"},"Tu clave (2 cifras)"),pinp,
+  h("button",{onclick:reveal},"Descubre tu amigo invisible"),res));
+
+var adm=h("div",{class:"foot"});
+if(!SA)pub.appendChild(adm);
+app.appendChild(pub);
+
+function parseLines(t){
+  var p=[],k={},badl=[];
+  t.split("\n").forEach(function(l){
+    l=l.trim();if(!l)return;
+    var m=l.match(/^(.*?)\s*[,;:=\t ]\s*(\d{2})$/);
+    if(!m||!m[1].trim()){badl.push(l);return}
+    var n=m[1].trim().replace(/\s+/g," ");p.push(n);k[n]=m[2];
+  });
+  return {p:p,k:k,bad:badl};
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function makeDraw(names){
+  var a=shuffle(names.slice()),m={};
+  a.forEach(function(n,i){m[n]=a[(i+1)%a.length]});
+  return m;
+}
+function verify(p,k,a){
+  var out=[],keys=Object.keys(a),vals=keys.map(function(x){return a[x]});
+  var seen={},dup=[];
+  p.forEach(function(n){var x=norm(n);if(seen[x])dup.push(n);seen[x]=1});
+  out.push({ok:p.length>=3&&!dup.length,t:"Hay al menos 3 participantes y ningún nombre repetido"+(dup.length?" (repetidos: "+dup.join(", ")+")":"")});
+  var nopin=p.filter(function(n){return !/^\d{2}$/.test(k[n]||"")});
+  out.push({ok:!nopin.length,t:"Todos tienen clave de 2 cifras"+(nopin.length?" (sin clave: "+nopin.join(", ")+")":"")});
+  var noGive=p.filter(function(n){return !a[n]});
+  out.push({ok:!noGive.length,t:"Todos tienen un amigo asignado"+(noGive.length?" (sin asignar: "+noGive.join(", ")+")":"")});
+  var self=keys.filter(function(x){return a[x]===x});
+  out.push({ok:!self.length,t:"Nadie se tiene a sí mismo"+(self.length?" (se tienen a sí mismos: "+self.join(", ")+")":"")});
+  var cnt={},rep=[];vals.forEach(function(v){cnt[v]=(cnt[v]||0)+1});
+  for(var v in cnt)if(cnt[v]>1)rep.push(v);
+  out.push({ok:!rep.length,t:"Nadie recibe regalo de más de una persona"+(rep.length?" (repetidos: "+rep.join(", ")+")":"")});
+  var noRecv=p.filter(function(n){return !cnt[n]});
+  out.push({ok:!noRecv.length,t:"Todos reciben un regalo"+(noRecv.length?" (nadie les ha tocado: "+noRecv.join(", ")+")":"")});
+  var ghosts=vals.filter(function(v){return p.indexOf(v)<0});
+  out.push({ok:!ghosts.length,t:"Todos los asignados están en la lista de participantes"});
+  return out;
+}
+function buildDoc(u,m,sa){
+  var keep=Array.prototype.map.call(document.querySelectorAll("[data-keep]"),function(e){return e.outerHTML}).join("\n");
+  var data='<script type="application/json" id="data">'+JSON.stringify(sa?{u:u,s:1}:{u:u,m:m})+'<\/script>';
+  return '<!doctype html>\n<html lang="es"><head>'+keep+'</head><body><div id="app"></div>'+data+document.getElementById("main").outerHTML+'</body></html>';
+}
+async function entries(c){var u=[];for(var i=0;i<c.p.length;i++){var n=c.p[i];u.push({n:norm(n),c:await seal(norm(n)+":"+c.k[n],{g:n,r:c.a[n]})})}return u}
+async function download(c){
+  try{
+    var u=await entries(c);
+    var blob=new Blob([buildDoc(u,null,true)],{type:"text/html;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download="amigo-invisible.html";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+    note="Archivo descargado. Súbelo a un alojamiento gratuito (por ejemplo Netlify Drop) o envíaselo a la familia.";noteBad=false;
+  }catch(e){
+    note="No se ha podido descargar el archivo desde aquí. Prueba desde un ordenador.";noteBad=true;
+  }
+  renderAdm();
+}
+async function publish(){
+  try{
+    var u=[];
+    for(var i=0;i<draft.p.length;i++){var n=draft.p[i];u.push({n:norm(n),c:await seal(norm(n)+":"+draft.k[n],{g:n,r:draft.a[n]})})}
+    var m=await seal(adminPw,draft);
+    var rawEl=document.getElementById("data");
+    if(rawEl)rawEl.textContent=JSON.stringify({u:u,m:m});
+    state={p:draft.p.slice(),k:Object.assign({},draft.k),a:Object.assign({},draft.a)};
+    draft=null;note="Sorteo actualizado en esta página.";noteBad=false;
+  }catch(e){
+    note="No se ha podido actualizar el sorteo. Inténtalo de nuevo.";noteBad=true;
+  }
+  renderAdm();
+}
+function renderAdm(){
+  adm.textContent="";
+  if(!unlocked){
+    var pw=h("input",{type:"password",placeholder:"Contraseña",autocomplete:"off"});
+    var go=async function(){
+      var ok=false;try{ok=(await sha(pw.value))===HASH}catch(e){}
+      if(ok){
+        unlocked=true;wrongPw=false;adminPw=pw.value;
+        if(M){try{state=await unseal(adminPw,M);txt=state.p.map(function(n){return n+", "+state.k[n]}).join("\n")}catch(e){}}
+      }else wrongPw=true;
+      renderAdm();
+    };
+    pw.addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+    var box=h("div",{class:"card",style:"text-align:left"},
+      h("h2",null,"Administración"),pw,h("button",{onclick:go},"Entrar"),
+      wrongPw?h("div",{class:"msg no"},"Contraseña incorrecta."):null);
+    var open=h("button",{onclick:function(){adm.textContent="";adm.appendChild(box);pw.focus()}},"Administración");
+    adm.appendChild(wrongPw?box:open);
+    return;
+  }
+  var cur=draft||(state.p.length?state:null);
+  var ta=h("textarea",{placeholder:"Ana, 12\nLuis, 47\nMaría José, 83"});
+  ta.value=txt;
+  ta.addEventListener("input",function(){txt=ta.value});
+  var card=h("div",{class:"card",style:"text-align:left"},
+    h("h2",null,"Administración"),
+    h("label",null,"Participantes y clave (uno por línea: nombre, clave de 2 cifras)"),ta,
+    h("button",{onclick:function(){
+      var r=parseLines(txt);
+      if(r.bad.length){note="Revisa estas líneas (falta la clave de 2 cifras): "+r.bad.join(" | ");noteBad=true;renderAdm();return}
+      if(r.p.length<3){note="Introduce al menos 3 participantes.";noteBad=true;renderAdm();return}
+      draft={p:r.p,k:r.k,a:makeDraw(r.p)};note="";showAssign=false;renderAdm();
+    }},cur?"Volver a sortear":"Sortear"));
+  if(note)card.appendChild(h("div",{class:"msg "+(noteBad?"no":"ok")},note));
+  if(cur){
+    var checks=verify(cur.p,cur.k,cur.a),allOk=checks.every(function(c){return c.ok});
+    card.appendChild(h("h2",{style:"margin-top:18px"},draft?"Sorteo nuevo (sin publicar)":"Sorteo publicado"));
+    var ul=h("ul",{class:"chk"});
+    checks.forEach(function(c){ul.appendChild(h("li",{class:c.ok?"ok":"no"},(c.ok?"✓ ":"✗ ")+c.t))});
+    card.appendChild(ul);
+    card.appendChild(h("div",{class:"msg "+(allOk?"ok":"no")},allOk?"Todo correcto: no hay errores en el reparto.":"Hay errores: vuelve a sortear."));
+    card.appendChild(h("button",{class:"alt",onclick:function(){showAssign=!showAssign;renderAdm()}},showAssign?"Ocultar asignaciones":"Ver asignaciones y claves"));
+    var dbtn=h("button",{class:"grn",onclick:function(){download(cur)}},"Descargar archivo para la familia (.html)");
+    if(!allOk)dbtn.disabled=true;
+    card.appendChild(dbtn);
+    card.appendChild(h("div",{class:"small"},"Es el archivo que enviarás o alojarás para la familia y no incluye el panel de administración."));
+    if(showAssign){
+      var tb=h("table",null,h("tr",null,h("th",null,"Persona"),h("th",null,"Clave"),h("th",null,"Regala a…")));
+      cur.p.forEach(function(n){tb.appendChild(h("tr",null,h("td",null,n),h("td",null,cur.k[n]||"—"),h("td",null,cur.a[n]||"—")))});
+      card.appendChild(h("div",{class:"tw",style:"margin-top:12px"},tb));
+    }
+    if(draft){
+      var pb=h("button",{class:"grn",onclick:publish},"Publicar sorteo para la familia");
+      if(!allOk)pb.disabled=true;
+      card.appendChild(pb);
+      card.appendChild(h("div",{class:"small"},"Hasta que lo publiques, tu familia seguirá viendo el sorteo anterior."));
+    }
+  }
+  adm.appendChild(card);
+}
+renderAdm();
+})();
+</script></body></html>
